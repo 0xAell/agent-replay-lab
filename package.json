@@ -1,0 +1,20 @@
+{
+  "name": "agent-replay-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A reproducible, six-tide experiment in agent rule changes across Rust, Swift, Python, TypeScript and Jillclimb.",
+  "engines": { "node": ">=24.12.0 <25" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node bin/lab.mjs verify",
+    "trace": "node bin/lab.mjs trace",
+    "setup:vm": "node bin/lab.mjs setup",
+    "native": "node bin/lab.mjs native",
+    "reproduce": "node bin/lab.mjs reproduce",
+    "benchmark": "node bin/lab.mjs benchmark",
+    "evaluate": "node bin/lab.mjs evaluate",
+    "test:vm": "node --test tests/vm.integration.mjs",
+    "serve": "python3 -m http.server 8040 --bind 127.0.0.1 --directory docs"
+  }
+}
