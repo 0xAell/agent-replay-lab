@@ -4,7 +4,9 @@ import { root, sha } from './ports.mjs'
 // Use the checked-in manifest to catch edits to raw timing samples as well as
 // summary changes. This detects drift within a checkout, not authorship.
 export function verifyEvidence(read = readFileSync) {
-  const files = ['experiment', 'timing', 'projects'].map((key) => 'docs/data/' + key + '.json')
+  const files = ['experiment', 'timing', 'projects', 'timing-repeat'].map(
+    (key) => 'docs/data/' + key + '.json',
+  )
   const manifest = readFileSync(root + 'experiment/SHA256SUMS', 'utf8')
     .trimEnd()
     .split('\n')

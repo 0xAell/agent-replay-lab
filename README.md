@@ -61,17 +61,17 @@ To see an actual rejection, run `npm run evaluate -- policies/last-drop.js`. Exp
 
 ## How much does isolation cost?
 
-Median elapsed time **per 60 transitions** on one Apple M5 with Node 24.24.0, after two warm-ups and 11 measured samples per mode. All five modes evaluate the same inputs and verify the same output.
+Median elapsed time **per 60 transitions** on one Apple M5 with Node 24.24.0, with two warm-ups and 11 measured samples per mode in each run. All five modes evaluate the same inputs and verify the same output.
 
-| Execution path | Restores | Median | Observed range |
+| Execution path | Restores | First median | Fresh checkout median |
 |---|---:|---:|---:|
-| Direct V8 | 0 | 0.616 µs | 0.570–0.649 µs |
-| V8 with JSON input and output | 0 | 8.51 µs | 8.24–9.89 µs |
-| Jillclimb Wasm, 60 inputs together | 1 | 30.3 ms | 29.6–32.1 ms |
-| Jillclimb Wasm, 10 inputs together | 6 | 164 ms | 160–172 ms |
-| Jillclimb Wasm, one input at a time | 60 | 1.59 s | 1.58–1.64 s |
+| Direct V8 | 0 | 0.616 µs | 0.687 µs |
+| V8 with JSON input and output | 0 | 8.51 µs | 10 µs |
+| Jillclimb Wasm, 60 inputs together | 1 | 30.3 ms | 34.3 ms |
+| Jillclimb Wasm, 10 inputs together | 6 | 164 ms | 190 ms |
+| Jillclimb Wasm, one input at a time | 60 | 1.59 s | 1.92 s |
 
-**Batch pure transitions. Restore each independent decision.** Sharing one restore made this small kernel about 52 times faster than restoring per input. Sharing mutable policy state would change the experiment. The guest checkpoint occupied 4.14 MiB. The whole measurement worker peaked at 273.33 MiB RSS.
+**Batch pure transitions. Restore each independent decision.** Restoring per input took 52.4× and 56.0× as long as batching all 60. Sharing mutable policy state would change the experiment. Both runs used a 4.14 MiB guest checkpoint. Peak worker RSS was 273.33 MiB and 265.75 MiB respectively.
 
 The measurements include the guest wrapper and restore overhead. They describe the published Wasm demo running under Node. The [methods](METHODS.md) separate native process launch costs, execution budgets and limits on interpretation. Use the experimental runtime only with reviewed local inputs. Setup stops if either external artifact changes.
 
@@ -79,6 +79,6 @@ The measurements include the guest wrapper and restore overhead. They describe t
 
 [Explore nine public adapters](https://0xaell.github.io/agent-replay-lab/#projects) and [repeat their comparisons](PROJECTS.md). A game can pay identical wages and change faction standing. Another stalls at stage three because a contribution is one unit short. The examples illustrate why tests should capture the downstream effect of each choice.
 
-[Experiment data](docs/data/experiment.json) · [Raw timing samples](docs/data/timing.json) · [Project decisions](docs/data/projects.json) · [Checksums](experiment/SHA256SUMS) · [Upstream Jillclimb](https://github.com/openai/jillclimb)
+[Experiment data](docs/data/experiment.json) · [First timing samples](docs/data/timing.json) · [Repeat samples](docs/data/timing-repeat.json) · [Project decisions](docs/data/projects.json) · [Checksums](experiment/SHA256SUMS) · [Upstream Jillclimb](https://github.com/openai/jillclimb)
 
 An independent engineering study by [0xAell](https://github.com/0xAell).

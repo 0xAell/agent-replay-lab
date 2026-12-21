@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { root, sha } from '../src/ports.mjs'
 import { publicRecord } from '../src/record.mjs'
+import { validateBench } from '../src/measure.mjs'
 import { verifyEvidence } from '../src/evidence.mjs'
 const read = (path) => readFileSync(join(root, path), 'utf8')
 const html = read('docs/index.html')
@@ -46,7 +47,16 @@ test('published totals and rounded timing claims agree with the data', () => {
   ]) {
     assert.ok(text.includes(value) && html.includes(value), 'Missing fact ' + value)
   }
-  for (const mode of Object.values(facts.transition.modes)) {
+  const second = JSON.parse(read('docs/data/timing-repeat.json'))
+  validateBench(second)
+  assert.deepEqual(second.environment, facts.environment)
+  assert.deepEqual(second.transition.stats, facts.transition.stats)
+  for (const k in facts.transition.modes)
+    assert.equal(second.transition.modes[k].fuel, facts.transition.modes[k].fuel)
+  for (const mode of [
+    ...Object.values(facts.transition.modes),
+    ...Object.values(second.transition.modes),
+  ]) {
     const ms = mode.median
     const formatted =
       ms >= 1000
@@ -59,6 +69,6 @@ test('published totals and rounded timing claims agree with the data', () => {
   assert.ok(read('METHODS.md').includes(sha(JSON.stringify(data))))
 })
 test('published raw evidence has a stable byte digest including resource statistics', () => {
-  assert.equal(verifyEvidence(), 3)
+  assert.equal(verifyEvidence(), 4)
   assert.throws(() => verifyEvidence(() => Buffer.from('modified')), /mismatch/i)
 })

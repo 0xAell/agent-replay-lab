@@ -18,9 +18,10 @@ function verify() {
   verifyEvidence()
   const r = publicRecord()
   verifyRecord(r)
-  validateBench(JSON.parse(readFileSync(root + 'docs/data/timing.json')))
+  for (const file of ['timing', 'timing-repeat'])
+    validateBench(JSON.parse(readFileSync(root + 'docs/data/' + file + '.json')))
   console.log(
-    'Verified the three data files, source hashes, native TypeScript outcomes, ' +
+    'Verified the four data files, source hashes, native TypeScript outcomes, ' +
       r.matrix.rows.length +
       ' transitions, 64 weather traces, both fork records, the arithmetic control and benchmark summaries.',
   )

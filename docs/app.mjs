@@ -434,6 +434,19 @@ function report(r, t) {
     .join('')
   $('#digest').textContent = r.ports.outputs.TypeScript
   timings(t)
+  get('timing-repeat')
+    .then((repeat) => {
+      $('[data-sample="repeat"]').disabled = false
+      for (const b of $$('[data-sample]'))
+        b.onclick = () => {
+          for (const other of $$('[data-sample]'))
+            other.setAttribute('aria-pressed', String(other === b))
+          timings(b.dataset.sample === 'first' ? t : repeat)
+        }
+    })
+    .catch(() => {
+      $('[data-sample="repeat"]').textContent = 'Repeat unavailable'
+    })
   $('#experiment').setAttribute('aria-busy', 'false')
   document.body.dataset.ready = 'true'
 }
@@ -493,7 +506,17 @@ function timings(t) {
       '</div></div>'
   }
   for (const b of $$('[data-batch]')) b.onclick = () => display(Number(b.dataset.batch))
-  display(60)
+  const selected = $('[data-batch][aria-pressed="true"]')
+  display(selected ? Number(selected.dataset.batch) : 60)
+  const ratio = (modes.fork1.median / modes.fork60.median).toFixed(1)
+  $('#measure-finding').textContent =
+    'Restoring per input took ' +
+    ratio +
+    '× as long as sharing one restore (' +
+    time(modes.fork1.median) +
+    ' versus ' +
+    time(modes.fork60.median) +
+    ').'
   const metrics = [
     [miB(tr.stats.checkpointBytes), 'Guest checkpoint'],
     [miB(tr.stats.maxReservedBytes), 'Max sampled guest reserve'],
@@ -548,14 +571,39 @@ async function copy(button, text) {
 }
 for (const b of $$('[data-copy]'))
   b.onclick = () => copy(b, document.getElementById(b.dataset.copy).textContent)
-get('projects')
+const entry = location.hash.slice(1)
+const section = [
+  'workbench',
+  'projects',
+  'performance',
+  'methods',
+  'decisions',
+  'reproduce',
+  'results',
+  'experiment',
+].includes(entry)
+  ? document.getElementById(entry)
+  : null
+const guard = new AbortController()
+let interacted = false
+if (section)
+  for (const event of ['wheel', 'pointerdown', 'keydown', 'touchstart']) {
+    window.addEventListener(
+      event,
+      () => {
+        interacted = true
+      },
+      { once: true, passive: true, signal: guard.signal },
+    )
+  }
+const fields = get('projects')
   .then(mountProjects)
   .catch((error) => {
     $('#project-summary').textContent =
       'The project data could not load. The project notes include all nine comparisons.'
     console.error(error)
   })
-Promise.all([get('experiment'), get('timing')])
+const main = Promise.all([get('experiment'), get('timing')])
   .then(([r, t]) => report(r, t))
   .catch((e) => {
     $('#brief').textContent =
@@ -564,3 +612,20 @@ Promise.all([get('experiment'), get('timing')])
     $('#experiment').setAttribute('aria-busy', 'false')
     console.error(e)
   })
+
+// Initial fragment navigation can run before the asynchronous grids expand.
+// Respect readers who already moved, and preserve back/forward restoration.
+Promise.allSettled([fields, main, document.fonts.ready]).then(() =>
+  requestAnimationFrame(() => {
+    guard.abort()
+    if (
+      section &&
+      !interacted &&
+      location.hash.slice(1) === entry &&
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'
+    ) {
+      section.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+    document.body.dataset.positioned = 'true'
+  }),
+)

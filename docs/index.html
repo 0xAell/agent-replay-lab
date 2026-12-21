@@ -37,9 +37,9 @@
       <div class="setup">
         <span class="eyebrow">Try the decision</span>
         <p>With two fuel left, do you rescue three more people, recharge the beacon or collect fuel? Everyone must get home and the beacon must stay lit.</p>
-        <button type="button" class="text-link" id="example28">Load the original fork <span>↺</span></button>
+        <button type="button" class="text-link" id="example28">Load the original fork <span aria-hidden="true">↺</span></button>
       </div>
-      <a class="quiet-link" href="#decisions">Read the findings <span>↓</span></a>
+      <a class="quiet-link" href="#decisions">Read the findings <span aria-hidden="true">↓</span></a>
     </div>
     <section class="harbor" id="experiment" tabindex="-1" aria-label="Interactive harbor simulation" aria-busy="true">
       <div class="map">
@@ -48,7 +48,7 @@
           <div class="location"><span class="eyebrow">Breakwater</span><span id="weather-now">Replay loading</span></div>
           <label class="select-shell"><span class="sr">Six-tide weather sequence</span><select id="trace" aria-label="Weather trace"></select><span aria-hidden="true">⌄</span></label>
         </div>
-        <div class="map-foot"><strong id="tide">Tide 3 of 6</strong><div id="tide-line" aria-label="Weather and action history"></div></div>
+        <div class="map-foot"><strong id="tide">Tide 3 of 6</strong><div id="tide-line" role="group" aria-label="Weather and action history"></div></div>
       </div>
       <div class="console">
         <div class="readings">
@@ -111,7 +111,7 @@
      <div class="matrix-layout">
        <div>
          <div class="matrix-head"><span id="matrix-title">Last drop</span><span id="matrix-count"></span></div>
-         <div id="weather-grid" aria-label="Weather traces from 0 to 63"></div>
+         <div id="weather-grid" role="group" aria-label="Weather traces from 0 to 63"></div>
          <div class="matrix-key"><span><i class="swatch win"></i>Won</span><span><i class="swatch lost"></i>Lost win</span><span><i class="swatch never"></i>Impossible</span></div>
        </div>
        <div>
@@ -167,6 +167,10 @@
     <div class="chapter-body">
      <h2>How much does a <em>rewind</em> cost?</h2>
      <p class="lead">We timed the same 60 transitions in Node’s V8 and in Jillclimb’s WebAssembly demo under Node. One restore per input isolates every case. Sharing a restore across a batch reduces overhead when the calculations are pure.</p>
+     <div class="switch sample-switch" role="group" aria-label="Benchmark run">
+      <button type="button" data-sample="first" aria-pressed="true">First run</button>
+      <button type="button" data-sample="repeat" aria-pressed="false" disabled>Fresh checkout</button>
+     </div>
      <div class="timing-focus">
       <div><div class="eyebrow">Median · 60 transitions</div><div id="measure-value" aria-live="polite"></div><div id="measure-detail"></div></div>
       <div><div class="eyebrow">Inputs per restore</div><div class="switch" aria-label="Inputs per restore" role="group"><button type="button" data-batch="1">1</button><button type="button" data-batch="10">10</button><button type="button" data-batch="60" aria-pressed="true">60</button></div></div>
@@ -174,10 +178,10 @@
      <div class="timing-chart" id="timing-chart"></div>
      <p class="caption">Logarithmic time scale. Lines span the observed minimum and maximum. Dots show medians. Two warm-ups and 11 measured samples per mode on an Apple M5, macOS arm64 and Node 24.24.0.</p>
      <div class="resources" id="resources"></div>
-     <p>The median fell from 1.59 seconds to 30.3 milliseconds when all 60 inputs shared a restore. The benchmark includes restore, evaluation, result conversion and disposal for each guest batch. It excludes setup. The demo reports fuel after execution. The parent process enforces the timeout. Peak process memory includes Node and the VM.</p>
+     <p><strong id="measure-finding"></strong> Both runs used the same hardware. The work and interpreter fuel matched, while elapsed times varied. The benchmark includes restore, evaluation, result conversion and disposal for each guest batch. It excludes setup. The demo reports fuel after execution. The parent process enforces the timeout. Peak process memory includes Node and the VM.</p>
      <details><summary>Startup, memory limits and what the timings include</summary><div id="limits"></div></details>
      <details><summary>Native process timings including startup and I/O</summary><div id="process-timings"></div></details>
-     <p class="links"><a href="data/timing.json">All timing samples ↗</a><a href="https://github.com/0xAell/agent-replay-lab/blob/main/src/measure.mjs">Benchmark source ↗</a></p>
+     <p class="links"><a href="data/timing.json">First samples ↗</a><a href="data/timing-repeat.json">Repeat samples ↗</a><a href="https://github.com/0xAell/agent-replay-lab/blob/main/src/measure.mjs">Benchmark source ↗</a></p>
     </div>
   </section>
   <div class="paper">

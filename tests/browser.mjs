@@ -114,6 +114,15 @@ try {
     assert.ok(Math.abs((Number.parseFloat(label) * factor) / mode.median - 1) < 0.01)
     assert.match(await read('#measure-detail'), new RegExp('^' + mode.restores + ' restore'))
   }
+  await page.click('[data-sample="repeat"]')
+  assert.equal(await read('#measure-value'), '34.3 ms')
+  assert.match(await read('#resources'), /265\.75/)
+  assert.match(await read('#measure-finding'), /56\.0/)
+  await page.click('[data-batch="1"]')
+  assert.equal(await read('#measure-value'), '1.92 s')
+  await page.click('[data-sample="first"]')
+  assert.equal(await read('#measure-value'), '1.59 s')
+  assert.match(await read('#resources'), /273\.33/)
   await visit(shareRoute(target, 28, ['rescue', 'light'], 'trial', { minimum: 2, spare: 1 }))
   assert.equal(await read('#propose'), 'Run yours')
   assert.match(await read('#assessment'), /39 \/ 64/)
@@ -147,6 +156,15 @@ try {
   await page.click('#auto')
   await page.getByText('Six tides complete', { exact: true }).waitFor({ timeout: 15000 })
   assert.equal(await read('#wins'), '1')
+  for (const section of ['workbench', 'projects', 'performance', 'reproduce']) {
+    const direct = new URL(target)
+    direct.searchParams.set('entry', section)
+    direct.hash = section
+    await visit(direct)
+    await page.locator('body[data-positioned=true]').waitFor()
+    const bounds = await page.locator('#' + section).boundingBox()
+    assert.ok(bounds.y >= -2 && bounds.y <= 24, section + ' heading starts at ' + bounds.y)
+  }
   assert.deepEqual(errors, [])
   console.log(
     engine + ' passed desktop, mobile, replay, branching, detector and timing checks at ' + target.href,

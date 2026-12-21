@@ -1056,6 +1056,15 @@ details[open] {
   padding: 5px;
   border-radius: 30px;
 }
+.sample-switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  margin-top: 6px;
+  border: 1px solid #47616c;
+  border-radius: 30px;
+}
+.sample-switch [aria-pressed='true'],
 .timing-focus [aria-pressed='true'] {
   background: var(--foam);
   color: var(--ink);

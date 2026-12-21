@@ -4,7 +4,7 @@
 
 ## What is fixed
 
-The [first revision](https://github.com/0xAell/agent-replay-lab/tree/d66b045a5a8f2ae67cd82f3dc305f761a2532aa8) records the question, three proposed changes, the reference and the gate before measurement. Codex generated these proposals specifically for this study. They are small, reviewable JavaScript expressions. The study reproduces the behavior of the saved code. It makes no claim that a new model prompt would generate the same proposals.
+The [first revision](https://github.com/0xAell/agent-replay-lab/tree/d66b045a5a8f2ae67cd82f3dc305f761a2532aa8) records the question, three proposed changes, the reference and the gate before measurement. Codex generated these proposals specifically for this study. They are small, reviewable JavaScript expressions. The study reproduces the behavior of the saved code. A new model prompt could yield different proposals.
 
 The task has no clock, random seed, network request or external state. A trace is the six-bit binary representation of an integer from 0 through 63, most significant bit first. A zero means clear air and a one means fog. For example, 28 is `011100`. A policy receives the current weather cost, tide number, fuel, charge and people waiting. Only the feasibility search and the human player can see the remaining forecast.
 
@@ -30,7 +30,7 @@ Each implementation reads one row per line, with no header. The host generates v
 | Denials | 0 means accepted. 1 means insufficient fuel. 2 means nobody is waiting for a rescue and takes precedence. Denial leaves the state untouched. |
 | Light | Apply the action first. If charge is less than burn, flag this tide and clamp charge to zero. Exact payment leaves the beacon lit for this tide. |
 
-The TypeScript reference is the same [function](src/kernel.ts) used by the [Node port](ports/transition.mts). [Rust](ports/transition.rs), [Swift](ports/transition.swift) and [Python](ports/transition.py) implement it separately. The guest runs the type-erased reference in a different interpreter. It is a runtime parity check, not a fifth independent algorithm. The four native programs exchange rows via standard I/O. The guest returns the same integers in 63 batches of 24. The host compares values and then serializes each output with commas and a final LF.
+The TypeScript reference is the same [function](src/kernel.ts) used by the [Node port](ports/transition.mts). [Rust](ports/transition.rs), [Swift](ports/transition.swift) and [Python](ports/transition.py) implement it separately. The guest runs the type-erased reference in a different interpreter. It tests parity between runtimes for a shared algorithm. The four native programs exchange rows via standard I/O. The guest returns the same integers in 63 batches of 24. The host compares values and then serializes each output with commas and a final LF.
 
 - Canonical input SHA-256 is `c7942c65ccceaab5bb6934eef2b13597308641b9a5a253a7451c0cbb97ff8c27`.
 - Canonical output SHA-256 is `fba93c6ade15a6298551a9b46ddf426abeece48cef94e2716de35eefc82aefb7`.
@@ -55,7 +55,7 @@ The upper bound is 57 wins. Three rescues need six fuel, so at least one of the 
 
 ## Timings and resources
 
-The [benchmark](src/measure.mjs) records every measured sample in [timing.json](docs/data/timing.json). The recorded machine was an Apple M5, macOS arm64, Node 24.24.0, rustc 1.100.1, Apple Swift 6.4.4 and Python 3.9.6. This is one local machine. There is no CPU pinning, power control, random sampling of machines or confidence interval.
+The [benchmark](src/measure.mjs) records every measured sample for the [initial run](docs/data/timing.json) and a [repeat from a clean checkout](docs/data/timing-repeat.json). The tables in this section report the first run unless labeled otherwise. The recorded machine was an Apple M5, macOS arm64, Node 24.24.0, rustc 1.100.1, Apple Swift 6.4.4 and Python 3.9.6. This is one local machine. There is no CPU pinning, power control, random sampling of machines or confidence interval.
 
 ### Same work in V8 and in the Jillclimb guest
 
@@ -72,6 +72,12 @@ For input `i` from 0 through 59, take domain row `(41 + 137 × i) mod 1512`. The
 The V8 loops divide total elapsed time by iterations to reduce timer noise. Every iteration consumes a returned value. The harness compares the final full result of every sample after stopping the timer. Direct V8 maps over existing arrays. The JSON path serializes and parses inputs and outputs. The guest path includes input preparation, restore, expression parsing and interpretation, result conversion and session disposal. The compiled Wasm module and base checkpoint are reused.
 
 The ratio 1,588.24 / 30.29 ≈ 52.43 compares two guest batching strategies. That ratio includes overhead outside the guest fuel counter. The timing experiment does not isolate a single instruction cost, measure a native Rust build of Jillclimb or predict the cost of a larger application. Batching stateful decisions would allow one decision to affect another.
+
+### Repeating from GitHub
+
+We cloned [the published revision](https://github.com/0xAell/agent-replay-lab/commit/b8c218b338c8547ff9656e12e8f42aa070e77fe8) anonymously, downloaded the two pinned artifacts to a fresh directory and reran the experiment. The full experiment digest, transition inputs and outputs, guest checkpoint size, restore count and fuel values matched. The example exports also agreed with all 960 browser cases. The verification and ordinary browser checks ran on the same machine. Background activity was uncontrolled.
+
+The three guest medians were 34.34, 189.51 and 1,923.56 milliseconds on repetition. Restoring for every input took 56.01 times as long as using one batch. The repeated worker reached 265.75 MiB peak RSS. Absolute timings vary even on one host. Both samples remain available through the [interactive chart](https://0xaell.github.io/agent-replay-lab/#performance). The two runs are reported separately and provide no estimate of performance on other machines.
 
 ### Fresh native process runs
 
