@@ -1,0 +1,66 @@
+.ray {
+  transform-origin: 162px 88px;
+  animation: sweep 9s ease-in-out infinite alternate;
+}
+.boat-body {
+  animation: bob 3.8s ease-in-out infinite;
+}
+.lit,
+.haze,
+.course {
+  transition: opacity 0.35s;
+}
+.haze {
+  opacity: 0.1;
+}
+.fog .haze {
+  opacity: 0.9;
+}
+.unlit .lit {
+  opacity: 0.09;
+}
+.course {
+  opacity: 0.62;
+}
+.harbor:has([data-move='light']:hover) #to-light,
+.harbor:has([data-move='rescue']:hover) #to-rescue,
+.harbor:has([data-move='supply']:hover) #to-supply {
+  opacity: 1;
+  stroke: #ffe6a6;
+  stroke-width: 3;
+  animation: sail 1s linear infinite;
+}
+@keyframes sweep {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(11deg);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(3px) rotate(2deg);
+  }
+}
+@keyframes sail {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@media (max-width: 620px) {
+  .map-tags text {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ray,
+  .boat-body,
+  .course {
+    animation: none !important;
+  }
+}

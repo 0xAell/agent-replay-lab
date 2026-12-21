@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { verifyEvidence } from '../src/evidence.mjs'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { makeWorld, RULES, weather, describeRoute, compareRoutes } from '../docs/engine.mjs'
@@ -14,11 +15,12 @@ const write = (name, data) => {
   writeFileSync(root + '.lab/' + name, JSON.stringify(data, null, 2) + '\n')
 }
 function verify() {
+  verifyEvidence()
   const r = publicRecord()
   verifyRecord(r)
   validateBench(JSON.parse(readFileSync(root + 'docs/data/timing.json')))
   console.log(
-    'Verified source hashes, native TypeScript outcomes, ' +
+    'Verified the three data files, source hashes, native TypeScript outcomes, ' +
       r.matrix.rows.length +
       ' transitions, 64 weather traces, both fork records, the arithmetic control and benchmark summaries.',
   )
@@ -63,6 +65,7 @@ async function main() {
       break
     case 'reproduce': {
       exact(0)
+      verifyEvidence()
       const live = record()
       write('reproduction.json', live)
       const saved = publicRecord()

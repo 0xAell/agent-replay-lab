@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071720">
+  <meta name="description" content="Replay a failed rescue from its last good checkpoint. Compare 64 weather traces, four native implementations and a Jillclimb guest with reproducible timings.">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reproducible Agent Experiments Across Multiple Software Runtimes">
+  <meta property="og:description" content="Two AI-written rules failed a six-tide rescue. Find the decision that made recovery impossible.">
+  <meta property="og:image" content="https://0xaell.github.io/agent-replay-lab/assets/cover.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="672">
+  <meta property="og:image:alt" content="Two units of fuel remain at a fogbound harbor. Choose Rescue, Light or Supply on tide three.">
+  <meta property="og:url" content="https://0xaell.github.io/agent-replay-lab/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://0xaell.github.io/agent-replay-lab/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link href="style.css" rel="stylesheet">
+  <link href="motion.css" rel="stylesheet">
+  <title>Reproducible Agent Experiments Across Multiple Software Runtimes · 0xAell</title>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a href="#experiment" class="skip">Skip to simulation</a>
+<header class="head wrap">
+  <a href="#top" class="brand"><img alt="" src="assets/mark.svg" width="31" height="31"><b>0xAell</b><span>Engineering studies</span></a>
+  <nav aria-label="Main"><a href="#workbench">Try a rule</a><a href="#performance">Benchmarks</a><a href="#reproduce">Reproduce</a><a class="repo" href="https://github.com/0xAell/agent-replay-lab">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="top">
+  <div class="wrap intro">
+    <div class="lede">
+      <p class="eyebrow mint"><i class="pulse"></i> Jillclimb &nbsp; / &nbsp; Field study 01</p>
+      <h1>Reproducible Agent Experiments Across <em>Multiple Software Runtimes</em></h1>
+      <p class="deck">One boat, nine people, six tides. Two AI-written rules failed the rescue. Could you spot the mistake before the blackout?</p>
+      <div class="setup">
+        <span class="eyebrow">Try the decision</span>
+        <p>With two fuel left, do you rescue three more people, recharge the beacon or collect fuel? Everyone must get home and the beacon must stay lit.</p>
+        <button type="button" class="text-link" id="example28">Load the original fork <span>↺</span></button>
+      </div>
+      <a class="quiet-link" href="#decisions">Read the findings <span>↓</span></a>
+    </div>
+    <section class="harbor" id="experiment" tabindex="-1" aria-label="Interactive harbor simulation" aria-busy="true">
+      <div class="map">
+        <div id="seascape" aria-hidden="true"></div>
+        <div class="maphead">
+          <div class="location"><span class="eyebrow">Breakwater</span><span id="weather-now">Replay loading</span></div>
+          <label class="select-shell"><span class="sr">Six-tide weather sequence</span><select id="trace" aria-label="Weather trace"></select><span aria-hidden="true">⌄</span></label>
+        </div>
+        <div class="map-foot"><strong id="tide">Tide 3 of 6</strong><div id="tide-line" aria-label="Weather and action history"></div></div>
+      </div>
+      <div class="console">
+        <div class="readings">
+          <div><span>Rescued</span><b id="saved">3</b><small>/9</small></div>
+          <div><span>Fuel</span><b id="fuel">2</b><small>/8</small></div>
+          <div><span>Light</span><b id="charge">3</b><small>/6</small></div>
+          <div><span>Winning routes</span><b id="wins">2</b></div>
+        </div>
+        <div class="actions">
+          <button type="button" data-move="rescue"><span class="act-name">Rescue</span><small>−2 fuel · 3 people</small></button>
+          <button type="button" data-move="light"><span class="act-name">Light</span><small>−1 fuel · +4 light</small></button>
+          <button type="button" data-move="supply"><span class="act-name">Supply</span><small>+5 fuel</small></button>
+        </div>
+        <div id="brief" class="brief" role="status" aria-live="polite">Reading the verified transition table…</div>
+        <div class="controls">
+          <button id="undo" type="button">↶ Undo</button><button id="reset" type="button">Restart</button>
+          <button id="share" type="button">Copy route ↗</button>
+          <div class="playback" role="group" aria-label="Replay a rule from tide one"><button id="auto" type="button">Run Reserve</button>
+          <button id="propose" type="button">Run Last drop</button></div>
+        </div>
+      </div>
+    </section>
+    <noscript><p>This simulation needs JavaScript. The <a href="https://github.com/0xAell/agent-replay-lab">static report and commands</a> include both counterexamples.</p></noscript>
+  </div>
+  <div class="wrap legend-line">
+    <span>Move first. Clear air costs one light, fog costs two. Zero left is safe if the full cost was paid.</span>
+    <span>Verified transitions · No live model calls</span>
+  </div>
+
+  <div class="paper">
+   <section id="decisions" class="wrap chapter">
+    <div class="chapter-label"><span>01</span> The decision</div>
+    <div class="chapter-body">
+      <h2>The beacon goes dark on tide four.<br><em>The mistake happens on three.</em></h2>
+      <p class="lead">On trace 28, the boat starts its third trip with two fuel and three light. Both rules have already saved three people. Last drop spends the remaining fuel on a rescue. With fog coming, the boat can no longer reach the beacon in time.</p>
+      <section class="branch" aria-label="Compare the reference and a proposal">
+        <div class="switch" role="group" aria-label="Compare a proposal with Reserve">
+          <button type="button" data-policy="last-drop" aria-pressed="true">Last drop</button>
+          <button type="button" data-policy="early-light" aria-pressed="false">Early light</button>
+          <button type="button" data-policy="full-tank" aria-pressed="false">Full tank</button>
+          <button type="button" data-policy="trial" aria-pressed="false" hidden>Yours</button>
+        </div>
+        <div id="rule-diff"><span></span><code class="from"></code><span aria-hidden="true">→</span><code class="to"></code></div>
+        <div id="finding" aria-live="polite"></div>
+        <div id="branches"></div>
+        <div class="branch-bottom"><button type="button" id="inspect">Take over at the fork ↑</button><a id="policy-link" href="https://github.com/0xAell/agent-replay-lab/tree/main/policies">Read the rule ↗</a></div>
+      </section>
+      <p class="caption">Select a move to play from the moment before it. “No route” marks the move that rules out every possible win, even with perfect knowledge of the weather. “Blackout” marks the tide when the beacon actually fails.</p>
+      <h3>What counts as a regression?</h3>
+      <p>The boat must get all nine people home in six trips without a blackout. A proposed rule fails if it loses a previous win, introduces a blackout on a previously safe route or issues an illegal move. A gain on another trace cannot erase the loss.</p>
+      <p>Codex wrote the proposals for this study. We <a href="https://github.com/0xAell/agent-replay-lab/blob/d66b045a5a8f2ae67cd82f3dc305f761a2532aa8/experiment/plan.md">recorded the rules and criteria</a> before running the matrix. The deliberate arithmetic fault used to test the detector is tracked separately.</p>
+    </div>
+   </section>
+
+   <section id="results" class="wrap chapter">
+    <div class="chapter-label"><span>02</span> All outcomes</div>
+    <div class="chapter-body">
+     <h2>Every forecast. <em>Every legal route.</em></h2>
+     <p class="lead">Six tides, each clear or foggy, yield 64 weather sequences. An exhaustive search found 895 winning routes among 35,776 legal paths. Seven forecasts have no solution. The reference wins all 57 that do.</p>
+     <div class="matrix-layout">
+       <div>
+         <div class="matrix-head"><span id="matrix-title">Last drop</span><span id="matrix-count"></span></div>
+         <div id="weather-grid" aria-label="Weather traces from 0 to 63"></div>
+         <div class="matrix-key"><span><i class="swatch win"></i>Won</span><span><i class="swatch lost"></i>Lost win</span><span><i class="swatch never"></i>Impossible</span></div>
+       </div>
+       <div>
+         <div id="outcomes"></div>
+         <p class="caption">Select a rule, then open a numbered trace to try its first changed decision. Choose Run to replay a rule from tide one. The policy sees the current weather only. The route counter can see the forecast.</p>
+         <details><summary>Why seven are impossible</summary><p>Three rescue trips use six fuel, more than the starting five. At least one trip must collect fuel. That leaves at most two beacon trips, for a total of ten light including the initial two. Five or six foggy tides require eleven or twelve.</p></details>
+       </div>
+     </div>
+     <section id="workbench" aria-labelledby="try-heading">
+      <p class="eyebrow">Interactive experiment</p>
+      <h3 id="try-heading">Can you improve the rule?</h3>
+      <p>Each cell counts wins across the same 64 forecasts. Choose the minimum fuel required to attempt a rescue and how much spare light to keep after each tide. The boat prioritizes the beacon whenever charge would fall below that margin.</p>
+      <div class="sweep-layout">
+       <div>
+         <div class="sweep-label">Minimum fuel for a rescue</div>
+         <div id="sweep" role="group" aria-label="Winning traces by fuel and light threshold"></div>
+         <p class="caption">Row labels give the light margin. Reserve uses 3 fuel and a margin of 0.</p>
+       </div>
+       <div class="trial-result">
+        <div id="assessment" aria-live="polite" aria-atomic="true"></div>
+        <button id="trial-open" type="button">Replay the first loss ↑</button>
+       </div>
+      </div>
+      <details>
+       <summary>Run your rule in Jillclimb</summary>
+       <p>The browser computes these outcomes locally from the recorded transition table. Copy the expression into <code>trial.js</code> in your checkout. After <a href="#reproduce">runtime setup</a>, run <code>npm run evaluate -- trial.js</code> for an independent guest replay. Run <code>npm run test:sweep</code> to check all 15 settings.</p>
+       <div class="commands"><button type="button" data-copy="trial-code">Copy</button><pre id="trial-code"><code></code></pre></div>
+      </details>
+     </section>
+     <p class="caption">These settings explore the same small world as the frozen proposals. They cannot establish how a rule will perform on other tasks.</p>
+    </div>
+   </section>
+
+   <section id="methods" class="wrap chapter">
+    <div class="chapter-label"><span>03</span> The experiment</div>
+    <div class="chapter-body">
+     <h2>Four implementations.<br><em>One transition table.</em></h2>
+     <p class="lead">Each program evaluates the same 1,512 inputs. For each row it returns the next state, a blackout flag and a denial code. Comparing rows catches differences that a final score could hide.</p>
+     <div class="ports" id="ports"></div>
+     <p class="fingerprint">SHA-256 of the normalized output <code id="digest"></code></p>
+     <div class="two-col">
+      <div><h3>What the sandbox runs</h3><p>Jillclimb interprets the same transition function after Node erases its TypeScript types. For decisions, the host restores a clean snapshot of one rule for each of 126 weather prefixes. Only the current state enters the guest.</p></div>
+      <div><h3>What the browser runs</h3><p>This page uses the verified table and recorded actions. You can play new routes offline once loaded. The command-line experiment runs the interpreter. For each rejected rule it restores the same saved world twice, then checks each branch against the recorded states.</p></div>
+     </div>
+     <details class="control-test"><summary>What a checkpoint preserves</summary><p>On trace 28 the guest saves the boat after Rescue and Light. The first restore plays Supply, Light, Rescue, Rescue. The next restore starts from the same two fuel, three light and six people waiting, then tries Rescue first. Both branches bring everyone back. Only the first keeps the beacon lit.</p><a href="https://github.com/0xAell/agent-replay-lab/blob/main/src/worker.mjs">Read the restore code ↗</a></details>
+     <details class="control-test"><summary>Detector check · A deliberately wrong fuel cap</summary><p>We lowered the reported maximum from eight to seven. The first mismatch was row 506, counting from zero. A supply trip with three fuel should finish with eight. The modified result returned seven. This seeded error tests the comparison itself.</p><a href="https://github.com/0xAell/agent-replay-lab/blob/main/src/record.mjs">Inspect the check ↗</a></details>
+    </div>
+   </section>
+  </div>
+
+  <section id="performance" class="wrap chapter night">
+    <div class="chapter-label"><span>04</span> Benchmarks</div>
+    <div class="chapter-body">
+     <h2>How much does a <em>rewind</em> cost?</h2>
+     <p class="lead">We timed the same 60 transitions in Node’s V8 and in Jillclimb’s WebAssembly demo under Node. One restore per input isolates every case. Sharing a restore across a batch reduces overhead when the calculations are pure.</p>
+     <div class="timing-focus">
+      <div><div class="eyebrow">Median · 60 transitions</div><div id="measure-value" aria-live="polite"></div><div id="measure-detail"></div></div>
+      <div><div class="eyebrow">Inputs per restore</div><div class="switch" aria-label="Inputs per restore" role="group"><button type="button" data-batch="1">1</button><button type="button" data-batch="10">10</button><button type="button" data-batch="60" aria-pressed="true">60</button></div></div>
+     </div>
+     <div class="timing-chart" id="timing-chart"></div>
+     <p class="caption">Logarithmic time scale. Lines span the observed minimum and maximum. Dots show medians. Two warm-ups and 11 measured samples per mode on an Apple M5, macOS arm64 and Node 24.24.0.</p>
+     <div class="resources" id="resources"></div>
+     <p>The median fell from 1.59 seconds to 30.3 milliseconds when all 60 inputs shared a restore. The benchmark includes restore, evaluation, result conversion and disposal for each guest batch. It excludes setup. The demo reports fuel after execution. The parent process enforces the timeout. Peak process memory includes Node and the VM.</p>
+     <details><summary>Startup, memory limits and what the timings include</summary><div id="limits"></div></details>
+     <details><summary>Native process timings including startup and I/O</summary><div id="process-timings"></div></details>
+     <p class="links"><a href="data/timing.json">All timing samples ↗</a><a href="https://github.com/0xAell/agent-replay-lab/blob/main/src/measure.mjs">Benchmark source ↗</a></p>
+    </div>
+  </section>
+  <div class="paper">
+   <section id="projects" class="wrap chapter">
+    <div class="chapter-label"><span>05</span> In practice</div>
+    <div class="chapter-body">
+     <h2>Same wages. <em>Different loyalties.</em></h2>
+     <p class="lead">A wage check alone would miss what happened in <a href="https://github.com/0xAell/Tervain/pull/1022">Tervain</a>. In <a href="https://github.com/0xAell/Nullmere/pull/12">Nullmere</a>, a single missing resource stopped an entire construction project.</p>
+     <p>These nine public projects use their own simulations and rules. The examples in their guides changed 44 of 82 decisions. A changed decision is a reason to look closer. Each project needs its own test for harm.</p>
+     <section class="portfolio" aria-label="Compare two recorded project runs">
+      <div class="project-head">
+       <label>Project <select id="project"></select></label>
+       <strong id="project-count" aria-live="polite"></strong>
+      </div>
+      <p id="project-summary"></p>
+      <table>
+       <caption class="sr">Recorded choices in the public project examples</caption>
+       <thead><tr><th scope="col">#</th><th scope="col">Baseline</th><th scope="col">Example</th><th scope="col">Result</th></tr></thead>
+       <tbody id="action-pairs"></tbody>
+      </table>
+      <a id="project-link" href="https://github.com/0xAell/agent-replay-lab/blob/main/PROJECTS.md">Read the project notes ↗</a>
+     </section>
+     <div class="links"><a href="https://github.com/0xAell/agent-replay-lab/blob/main/PROJECTS.md">Repeat a project comparison ↗</a><a href="data/projects.json">Paired decisions and hashes ↗</a></div>
+    </div>
+   </section>
+   <section id="reproduce" class="wrap chapter">
+    <div class="chapter-label"><span>06</span> Reproduction</div>
+    <div class="chapter-body">
+     <h2>Run the same <em>experiment.</em></h2>
+     <p class="lead">Start with Node 24.12 or later in the 24 series. The first four commands verify the published evidence and show the route. No model account or package install is required.</p>
+     <div class="commands"><button type="button" data-copy="quick">Copy</button><pre id="quick"><code>git clone https://github.com/0xAell/agent-replay-lab.git
+cd agent-replay-lab
+npm run verify
+npm run trace -- 28 last-drop</code></pre></div>
+     <p>For the full run, install Rust, Swift and Python 3.9 or newer. Setup downloads the demo wrapper and WebAssembly once and checks both hashes. If the files change, setup stops.</p>
+     <div class="commands"><button type="button" data-copy="full">Copy</button><pre id="full"><code>npm run setup:vm
+npm run reproduce
+npm run benchmark</code></pre></div>
+     <p>Evaluate a proposal with <code>npm run evaluate -- policies/last-drop.js</code>. Exit code 2 means the proposal failed the gate. Inspect <code>.lab/proposal.json</code> for the counterexample.</p>
+     <div class="links"><a href="https://github.com/0xAell/agent-replay-lab" class="heavy-link">View the repository ↗</a><a href="data/experiment.json">Experiment record ↗</a><a href="https://github.com/0xAell/agent-replay-lab/blob/main/METHODS.md">Methods and limits ↗</a></div>
+    </div>
+   </section>
+  </div>
+</main>
+<footer><div class="wrap"><a href="https://github.com/0xAell">0xAell ↗</a><span>Independent study using <a href="https://github.com/openai/jillclimb">OpenAI’s experimental Jillclimb runtime</a>.</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

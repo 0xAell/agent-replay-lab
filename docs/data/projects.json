@@ -1,0 +1,360 @@
+[
+  {
+    "project": "Tervain",
+    "ref": "1200ae2b51dd565059aef6a723be993904c88b3f",
+    "path": "v0.0.1198/tools/jillclimb",
+    "adapterHash": "68d94236c1d04b1118473102b773446ada203fd7be1c699c50eef5e7d32002f0",
+    "baseline": {
+      "sourceHash": "3fe1e0c69d2218441219421d70f3ca0ea0de75462172a562615ba393d38ddb8d",
+      "planHash": "baf749a1e41ef64c441cce7c075111c8ced61929eb597a763db77ddf22b28f76",
+      "actions": [
+        "wells_kept",
+        "wells_kept",
+        "wells_kept",
+        "wells_turn",
+        "wells_turn",
+        "wells_turn",
+        "wells_free",
+        "wells_free",
+        "wells_free"
+      ]
+    },
+    "example": {
+      "sourceHash": "f96bcfc6cc92b915a01057a00e02cf5fd826a3a3f73b52e7ae3076c2feb2fbb3",
+      "planHash": "ccc59de6c3405b11f4d17f3d825d304a87ff1972042647b642f3e511f9591943",
+      "actions": [
+        "wells_turn",
+        "wells_free",
+        "wells_turn",
+        "wells_turn",
+        "wells_free",
+        "wells_turn",
+        "wells_turn",
+        "wells_free",
+        "wells_turn"
+      ]
+    },
+    "focus": [
+      {
+        "goal": "wardens",
+        "shift": "morning",
+        "coins": 168,
+        "delta": 0,
+        "standing": [
+          12,
+          -4
+        ]
+      },
+      {
+        "goal": "wardens",
+        "shift": "morning",
+        "coins": 168,
+        "delta": 0,
+        "standing": [
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "project": "Nullmere",
+    "ref": "6672e94fb72f86573a0fd196863aba59e39bacfb",
+    "path": "agents/jillclimb",
+    "adapterHash": "0f128f4dc54001221bac62bd2be301baaa78f217a1355df192b2f76e0a59786d",
+    "baseline": {
+      "sourceHash": "6ebc8f5e924e680245207c77d91d80cb49bb5ab7ac75095da6fac4082a3dca29",
+      "planHash": "507bb0eb5037832a9eb74344ff0c7c3233807470f8c2aa3211ffd41f8a80aff6",
+      "actions": [
+        "full",
+        "full",
+        "split",
+        "split",
+        "split"
+      ]
+    },
+    "example": {
+      "sourceHash": "b1b434a03372b412b6fa7c4465115bfed332f47d8d5d266efe8a498fa2c4d26c",
+      "planHash": "3143b96d9a1cd5b8c2402e85e3926c5cacc294e8d4a1a17373015dabc23ec014",
+      "actions": [
+        "full",
+        "full",
+        "short",
+        "short",
+        "short"
+      ]
+    },
+    "focus": [
+      {
+        "stalledAt": null,
+        "elapsed": 216000
+      },
+      {
+        "stalledAt": 3,
+        "elapsed": 43200
+      }
+    ]
+  },
+  {
+    "project": "Overlap",
+    "ref": "b7d22322a95b0c6978353912fde4aa962df86e3e",
+    "path": "tools/jillclimb",
+    "adapterHash": "3e62cd42ade719d107326e01a9856a6532ad0ff39b864ee472c392acd6e28782",
+    "baseline": {
+      "sourceHash": "21cdaf3d9050463ce5b60a3c2d4e3da2ef110ff6da176795f474e61fefbc234a",
+      "planHash": "b71946f064e73fad503fb8338652888f2a85b56ecd80edb970fb55351fe7c898",
+      "actions": [
+        "defer",
+        "show",
+        "show",
+        "show",
+        "defer",
+        "compare",
+        "defer",
+        "show",
+        "defer",
+        "show",
+        "show",
+        "show",
+        "defer",
+        "show",
+        "show",
+        "show"
+      ]
+    },
+    "example": {
+      "sourceHash": "87f97138a89902c9b507ddc0631a456e32a832c08319978f0e4be57c960be4ee",
+      "planHash": "6147ed4b5694770b7f2a3bb36d4ce31f8eb5b74e718dc00ee1f6ec53abae1425",
+      "actions": [
+        "defer",
+        "compare",
+        "compare",
+        "show",
+        "defer",
+        "compare",
+        "defer",
+        "show",
+        "defer",
+        "compare",
+        "compare",
+        "show",
+        "defer",
+        "show",
+        "compare",
+        "show"
+      ]
+    }
+  },
+  {
+    "project": "Ashen-Hallow",
+    "ref": "b2ce653f3cb1a00c744fb8bb60d8f064750f4fe4",
+    "path": "tools/jillclimb",
+    "adapterHash": "a6728c4930cc8fd5adea00993e35bce67208dc1ce7ea27d9861f55a1de8e0c98",
+    "baseline": {
+      "sourceHash": "b89b01ccd04bec7fc901220a0f9ff17d1d2fc2e58de18715c052aa9bf75fd5f9",
+      "planHash": "6961731a33ab06c810e02271b4f2d14ea6b958b44dd4b3a7dc586607c653c5be",
+      "actions": [
+        "reinforce",
+        "reinforce",
+        "reinforce",
+        "reinforce",
+        "borrow",
+        "borrow",
+        "reinforce",
+        "reinforce",
+        "reinforce",
+        "reinforce",
+        "borrow",
+        "borrow"
+      ]
+    },
+    "example": {
+      "sourceHash": "60d9b52307bea3cb93231db4aff4b0a2d8eff40230718376901b3381cbc01677",
+      "planHash": "1bab0b14922e56c51f439fec1cb41bf358d20868025924a0fbde17a7a4da66b3",
+      "actions": [
+        "reinforce",
+        "reinforce",
+        "reserve",
+        "reserve",
+        "reserve",
+        "reserve",
+        "reinforce",
+        "reinforce",
+        "reserve",
+        "reserve",
+        "reserve",
+        "reserve"
+      ]
+    }
+  },
+  {
+    "project": "Pilar",
+    "ref": "a8af6eb60a71c38a0ee4339940fb0987c3144555",
+    "path": "tools/jillclimb",
+    "adapterHash": "52e348b331b2e3c2806fcf81edb5692ce39002aaf82124ce844ac4680417698a",
+    "baseline": {
+      "sourceHash": "b9bcad7c236302dc313add9d4bb13897feab041ee0b0dafde2b120c88af76cef",
+      "planHash": "a441d48610e09c1ba66599c04bcd3e852660a5ae9da4478e623af0ba23c84d56",
+      "actions": [
+        "move",
+        "move",
+        "build",
+        "build",
+        "build",
+        "build",
+        "return",
+        "return",
+        "return",
+        "return",
+        "return"
+      ]
+    },
+    "example": {
+      "sourceHash": "3afe5127740021d3479d69cd7c94883827924dac625636c8ab4bd9d1e816d192",
+      "planHash": "d80bac54b0f20ecbbfcd31618c34e19579732c00cc5e55564d92fba089d77376",
+      "actions": [
+        "build",
+        "build",
+        "build",
+        "build",
+        "build",
+        "build",
+        "return",
+        "return",
+        "return",
+        "return",
+        "return"
+      ]
+    }
+  },
+  {
+    "project": "Clawgwarts",
+    "ref": "c2847e3d3619aaaeeb5b32a74357d7e59a4cfafe",
+    "path": "tools/jillclimb",
+    "adapterHash": "5d11ee2084842b6f5b2ec323488fdc223251357071ecb83ede2abd92e184fda4",
+    "baseline": {
+      "sourceHash": "d2e2d53eab342880948ad63a8fbfd2cdb4a45972c3b30458f84c741b1bce5942",
+      "planHash": "405b526cc672a8c824fecd88c19a7ea51239717bf6c7984140f4e72cdb43fb0d",
+      "actions": [
+        "treasury-altar",
+        "creator-studio",
+        "treasury-altar",
+        "treasury-altar",
+        "treasury-altar",
+        "treasury-altar",
+        "builder-forge",
+        "treasury-altar",
+        "treasury-altar",
+        "treasury-altar",
+        "treasury-altar",
+        "degen-war-room",
+        "treasury-altar",
+        "treasury-altar",
+        "treasury-altar"
+      ]
+    },
+    "example": {
+      "sourceHash": "bc2be21be111f3e8d444252d22c0cbecbb5fbec61fa039ab6ab67b93b2bfbcf1",
+      "planHash": "3fa441ab55ceeecbd0239e2fdba96ee4d9caffd39764e578b6ef441dd503795a",
+      "actions": [
+        "commons-library",
+        "creator-studio",
+        "creator-studio",
+        "commons-library",
+        "creator-studio",
+        "commons-library",
+        "builder-forge",
+        "builder-forge",
+        "commons-library",
+        "builder-forge",
+        "commons-library",
+        "degen-war-room",
+        "degen-war-room",
+        "commons-library",
+        "degen-war-room"
+      ]
+    }
+  },
+  {
+    "project": "Ante-Motum",
+    "ref": "1cd1fa7d4b0e42eac0060f54be5c3fd7954bc882",
+    "path": "tools/jillclimb",
+    "adapterHash": "b97f2ee122d0493a343997046af024c09c5d89bb9740ce6f624763bf89e03626",
+    "baseline": {
+      "sourceHash": "bf165d3eb947877bb3e01413395c9c74b760c53b3f4e1ec21182d0a26494603e",
+      "planHash": "6f7348c0f7847baf242d8d2aa69c3b73b415c1b5043b60468c5cf05e9d5aa5a4",
+      "actions": [
+        "flow",
+        "wait",
+        "wait",
+        "wait"
+      ]
+    },
+    "example": {
+      "sourceHash": "27fe4df462a6e7ca343d3802fa3f3758f72db1fbf67c4c20716a1a408a070230",
+      "planHash": "75299584cc54e8ab4b07a710160ccb47e6a64bb488c611c632be529b9d1a3f7d",
+      "actions": [
+        "flow",
+        "flow",
+        "step",
+        "step"
+      ]
+    }
+  },
+  {
+    "project": "Silver",
+    "ref": "ebc8758343eb1ed6bea838c4481809a1b4aa4ac0",
+    "path": "tools/jillclimb",
+    "adapterHash": "54341da0fe6d2675628fc81db67fcc3edf106b1c05e9933a02a8859bcf061b8c",
+    "baseline": {
+      "sourceHash": "f764f88ec7db7ed92e1d4062f7ddb2e1c66179b8690d4bec600cc10d657f118a",
+      "planHash": "46aa31d96f7ff5efbd38dd9f3a08f3dd7028cc377973298541a9a7482c2d86d0",
+      "actions": [
+        "ema-cross",
+        "none",
+        "ema-cross",
+        "none"
+      ]
+    },
+    "example": {
+      "sourceHash": "d8e9bac901fabb23862228f59d4900f90259f75980515fc280ba289e515d37bc",
+      "planHash": "080f590da635af3089d43fe2be60c7744011cd41e1e63573b2b19cb5f7a82692",
+      "actions": [
+        "none",
+        "none",
+        "ema-cross",
+        "ema-cross"
+      ]
+    }
+  },
+  {
+    "project": "Mechabellum-prototype",
+    "ref": "d4061fccdbdde42b8cf3955756d5bdb37d9de1f0",
+    "path": "tools/jillclimb",
+    "adapterHash": "f22826f729b1bd625b5d8fcdacc2e98dc6585cbb66bb3ad992947d543690cf2e",
+    "baseline": {
+      "sourceHash": "7d19418a45113067632b297fd2a767f688f653002eac5602b697b4f5f1aaa4c3",
+      "planHash": "3ef087bf2f17f15de237d714763d4caa5ec0c59009cde821b52ee891f2de9fc2",
+      "actions": [
+        "GOBLIN",
+        "GOBLIN",
+        "KNIGHT",
+        "KNIGHT",
+        "GOBLIN",
+        "GOBLIN"
+      ]
+    },
+    "example": {
+      "sourceHash": "ea6436ff47bffe51b5eb56b3a9547f5b4f8d9e0572c3087c2d9962d55a0cc314",
+      "planHash": "b05855486611d70f285fc7f96376abf93c7efab5a0d1cbced5e7f95dcbd7a768",
+      "actions": [
+        "KNIGHT",
+        "GOBLIN",
+        "KNIGHT",
+        "GOBLIN",
+        "KNIGHT",
+        "GOBLIN"
+      ]
+    }
+  }
+]
