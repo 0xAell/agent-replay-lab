@@ -53,6 +53,10 @@ export function checkpoints(world, story) {
   let possible = solve(world, story.id).wins > 0
   return story.actions.map((action, i) => {
     const state = story.states[i + 1]
+    if (!state) {
+      possible = false
+      return { action, lost: true, caption: 'Denied' }
+    }
     const blackout = state.dark > story.states[i].dark
     const lost = solve(world, story.id, state, i + 1).wins === 0
     const caption = blackout ? 'Blackout' : lost && possible ? 'No route' : 9 - state.waiting + ' home'

@@ -101,6 +101,8 @@ async function main() {
     }
     case 'trace':
       exact(2)
+      if (!/^([0-9]|[1-5][0-9]|6[0-3])$/.test(args[0]))
+        throw Error('Use trace ID (0–63) and an exact policy name')
       trace(Number(args[0]), args[1])
       break
     case 'evaluate': {

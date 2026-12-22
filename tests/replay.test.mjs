@@ -54,6 +54,12 @@ test('diagram identifies the dead end before the blackout, exactly once each', (
   assert.deepEqual(endFive('early-light'), endFive('reserve'))
   assert.deepEqual(endFive('early-light'), { fuel: 4, charge: 2, waiting: 3, dark: 0 })
   assert.ok(inspect(28, 'reserve').every((s) => !s.lost))
+  const denied = checkpoints(world, describeRoute(world, 0, ['rescue', 'rescue', 'rescue']))
+  assert.deepEqual(denied, [
+    { action: 'rescue', lost: false, caption: '3 home' },
+    { action: 'rescue', lost: false, caption: '6 home' },
+    { action: 'rescue', lost: true, caption: 'Denied' },
+  ])
 })
 
 test('the displayed edits match the frozen AI proposals exactly', () => {
