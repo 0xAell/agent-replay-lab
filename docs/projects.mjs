@@ -1,22 +1,26 @@
 // These examples compare public project decisions. Each project defines its
 // own game or ranking rules. The rescue acceptance gate does not apply.
 export function projectDiff(entry) {
+  if (!entry || typeof entry !== 'object') throw Error('Invalid public adapter reference')
   const { ref, project, path, adapterHash, baseline, example } = entry
-  const hash = (value) => /^[0-9a-f]{64}$/.test(value)
+  const str = (value, pattern) => typeof value === 'string' && pattern.test(value)
+  const hash = (value) => str(value, /^[0-9a-f]{64}$/)
   if (
-    !/^[A-Za-z0-9-]+$/.test(project) ||
-    !/^[0-9a-f]{40}$/.test(ref) ||
+    !str(project, /^[A-Za-z0-9-]+$/) ||
+    !str(ref, /^[0-9a-f]{40}$/) ||
     !hash(adapterHash) ||
-    !/^(?:v0\.0\.1198\/)?(?:tools|agents)\/jillclimb$/.test(path)
+    !str(path, /^(?:v0\.0\.1198\/)?(?:tools|agents)\/jillclimb$/)
   )
     throw Error('Invalid public adapter reference')
   for (const side of [baseline, example]) {
     if (
+      !side ||
+      typeof side !== 'object' ||
       !hash(side.sourceHash) ||
       !hash(side.planHash) ||
       !Array.isArray(side.actions) ||
       !side.actions.length ||
-      side.actions.some((x) => typeof x !== 'string' || !/^[a-z_0-9-]{1,48}$/i.test(x))
+      side.actions.some((x) => !str(x, /^[a-z_0-9-]{1,48}$/i))
     )
       throw Error('Invalid project decisions')
   }
@@ -30,15 +34,18 @@ export function projectDiff(entry) {
 export function compareEvidence(record, baseline, example, engineHash) {
   const rows = projectDiff(record)
   for (const [i, report] of [baseline, example].entries()) {
-    const policy = report.policy
+    const policy = report?.policy
     const side = i ? record.example : record.baseline
     const changed = i ? rows.filter((r) => r.changed).length : 0
     if (
+      !policy ||
+      typeof policy !== 'object' ||
       policy.engineHash !== engineHash ||
       policy.sourceHash !== side.sourceHash ||
       policy.planHash !== side.planHash ||
       policy.candidate !== Boolean(i) ||
       policy.changed !== changed ||
+      !Array.isArray(policy.actions) ||
       JSON.stringify(policy.actions) !== JSON.stringify(side.actions)
     )
       throw Error('Different source, plan or actions in ' + (i ? 'the example' : 'the baseline'))
